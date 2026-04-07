@@ -1,0 +1,2 @@
+[console_scripts]
+server = github_learner_env.server.app:main

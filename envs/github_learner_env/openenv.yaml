@@ -1,0 +1,19 @@
+spec_version: 1
+name: github_learner_env
+type: space
+runtime: fastapi
+app: server.app:app
+port: 8000
+
+description: RL environment for learning GitHub skill paths
+
+entrypoint:
+  app: server.app:app
+
+models:
+  action: models.Action
+  observation: models.Observation
+  state: models.State
+
+inference:
+  file: inference.py

@@ -1,0 +1,9 @@
+fastapi>=0.135.3
+openai>=2.30.0
+openenv-core[core]>=0.2.2
+pydantic>=2.12.5
+unicorn>=2.1.4
+
+[dev]
+pytest>=8.0.0
+pytest-cov>=4.0.0
