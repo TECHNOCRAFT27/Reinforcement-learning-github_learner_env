@@ -8,6 +8,7 @@ pyproject.toml
 ./client.py
 ./inference.py
 ./models.py
+./test.py
 openenv_github_learner_env.egg-info/PKG-INFO
 openenv_github_learner_env.egg-info/SOURCES.txt
 openenv_github_learner_env.egg-info/dependency_links.txt

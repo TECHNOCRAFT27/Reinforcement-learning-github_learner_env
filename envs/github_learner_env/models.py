@@ -6,7 +6,7 @@ class State(BaseModel):
     episode_id: Optional[str] = None
     step_count: int = 0
 
-    mastered_skills: List[str] = []
+    mastered_skills: set[str] = set()
     steps_taken: int = 0
     progress_score: float = 0.0
 
