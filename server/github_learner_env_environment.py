@@ -172,32 +172,6 @@ class GitHubLearnerEnv:
         return self.get_tasks()
 
     # =========================
-    # 🔥 GRADERS
-    # =========================
-    def grade_exploration(self, env):
-        score = len(self.state.mastered_skills) / max(1, len(self.repos))
-        return clamp(score)
-
-    def grade_dependencies(self, env):
-        skills = self.state.mastered_skills
-
-        if not skills:
-            return 0.02
-
-        ok = 0
-        for s in skills:
-            repo = next((r for r in self.repos if r.skill == s), None)
-            if repo and all(p in skills for p in repo.prereqs):
-                ok += 1
-
-        score = ok / len(skills)
-        return clamp(score)
-
-    def grade_efficiency(self, env):
-        score = self.state.progress_score / 12.0
-        return clamp(score)
-
-    # =========================
     # ASYNC
     # =========================
     async def reset_async(self, seed=None):
@@ -224,3 +198,29 @@ def get_tasks(env=None):
 
 def tasks(env=None):
     return get_tasks(env)
+
+    # =========================
+    # 🔥 GRADERS
+    # =========================
+def exploration_grader(env):
+    score = len(env.state.mastered_skills) / max(1, len(env.repos))
+    return clamp(score)
+
+
+def dependencies_grader(env):
+    skills = env.state.mastered_skills
+
+    if not skills:
+        return 0.02
+
+    ok = sum(
+        1 for s in skills
+        if any(r.skill == s and all(p in skills for p in r.prereqs)
+               for r in env.repos)
+    )
+
+    return clamp(ok / max(1, len(skills)))
+
+
+def efficiency_grader(env):
+    return clamp(env.state.progress_score / 12.0)
