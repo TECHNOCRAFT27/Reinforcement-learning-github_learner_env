@@ -42,12 +42,14 @@ async def reset_env():
     skill_history.clear()
 
     return {
+        "observation": {
         "available_repos": [r.model_dump() for r in obs.available_repos],
         "current_state": obs.current_state.model_dump(),
-        "reward": obs.reward,
-        "done": obs.done,
         "message": obs.message
-    }
+    },
+    "reward": obs.reward,
+    "done": obs.done
+}
 
 
 @app.post("/step")
@@ -60,12 +62,14 @@ async def step_env(request: StepRequest):
     skill_history.append(len(env.state.mastered_skills))
 
     return {
+        "observation": {
         "available_repos": [r.model_dump() for r in obs.available_repos],
         "current_state": obs.current_state.model_dump(),
-        "reward": obs.reward,
-        "done": obs.done,
         "message": obs.message
-    }
+    },
+    "reward": obs.reward,
+    "done": obs.done
+}
 
 
 @app.get("/evaluate")
@@ -202,11 +206,13 @@ app = gr.mount_gradio_app(app, demo, path="/")
 def main():
     import uvicorn
     import os
+    
+    port = int(os.environ.get("PORT", 8000))
 
     if "SPACE_ID" in os.environ:
-        uvicorn.run("server.app:app", host="0.0.0.0", port=8000)
+        uvicorn.run("server.app:app", host="0.0.0.0", port=port)
     else:
-        uvicorn.run("server.app:app", host="0.0.0.0", port=8000, reload=True)
+        uvicorn.run("server.app:app", host="0.0.0.0", port=port, reload=True)
 
 
 if __name__ == "__main__":
