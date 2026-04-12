@@ -25,5 +25,5 @@ class GithubLearnerEnv(
             done=obs.done,       # ✅ from observation
     ) 
 
-  def _parse_state(self, payload: Dict) -> State:
-    return State(**payload) 
+    def _parse_state(self, payload: Dict) -> State:
+        return State(**payload) 

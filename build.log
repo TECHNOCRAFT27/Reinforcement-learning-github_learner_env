@@ -1,0 +1,180 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 951B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/meta-pytorch/openenv-base:latest
+#2 DONE 1.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [builder 1/7] FROM ghcr.io/meta-pytorch/openenv-base:latest@sha256:3e478c17bcdee6969218c03d0c1986bdb0db9abd4e763a9180b9014b3dde211a
+#4 resolve ghcr.io/meta-pytorch/openenv-base:latest@sha256:3e478c17bcdee6969218c03d0c1986bdb0db9abd4e763a9180b9014b3dde211a 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.56MB 0.8s done
+#5 DONE 0.8s
+
+#6 [builder 2/7] WORKDIR /app
+#6 CACHED
+
+#7 [builder 3/7] RUN apt-get update &&     apt-get install -y --no-install-recommends git &&     rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [builder 4/7] COPY . /app/env
+#8 DONE 7.2s
+
+#9 [builder 5/7] WORKDIR /app/env
+#9 DONE 0.3s
+
+#10 [builder 6/7] RUN if ! command -v uv >/dev/null 2>&1; then         curl -LsSf https://astral.sh/uv/install.sh | sh &&         mv /root/.local/bin/uv /usr/local/bin/uv &&         mv /root/.local/bin/uvx /usr/local/bin/uvx;     fi
+#10 DONE 0.4s
+
+#11 [builder 7/7] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --frozen --no-editable
+#11 0.349 warning: Ignoring existing virtual environment linked to non-existent Python interpreter: .venv/bin/python3 -> python
+#11 0.356 Using CPython 3.11.15 interpreter at: /usr/local/bin/python3
+#11 7.113 Removed virtual environment at: .venv
+#11 7.113 Creating virtual environment at: .venv
+#11 8.832 Prepared 1 package in 1.68s
+#11 8.834 warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+#11 8.834          If the cache and target directories are on different filesystems, hardlinking may not be supported.
+#11 8.834          If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+#11 10.33 Installed 111 packages in 1.49s
+#11 10.33  + aiofile==3.9.0
+#11 10.33  + aiofiles==24.1.0
+#11 10.33  + annotated-doc==0.0.4
+#11 10.33  + annotated-types==0.7.0
+#11 10.33  + anyio==4.13.0
+#11 10.33  + attrs==26.1.0
+#11 10.33  + authlib==1.6.9
+#11 10.33  + backports-tarfile==1.2.0
+#11 10.33  + beartype==0.22.9
+#11 10.33  + brotli==1.2.0
+#11 10.33  + cachetools==7.0.5
+#11 10.33  + caio==0.9.25
+#11 10.33  + certifi==2026.2.25
+#11 10.33  + cffi==2.0.0
+#11 10.33  + charset-normalizer==3.4.7
+#11 10.33  + click==8.3.2
+#11 10.33  + cryptography==46.0.6
+#11 10.33  + cyclopts==4.10.1
+#11 10.33  + distro==1.9.0
+#11 10.33  + dnspython==2.8.0
+#11 10.33  + docstring-parser==0.17.0
+#11 10.33  + docutils==0.22.4
+#11 10.33  + email-validator==2.3.0
+#11 10.33  + exceptiongroup==1.3.1
+#11 10.33  + fastapi==0.135.3
+#11 10.33  + fastmcp==3.2.0
+#11 10.33  + ffmpy==1.0.0
+#11 10.33  + filelock==3.25.2
+#11 10.33  + fsspec==2026.3.0
+#11 10.33  + gradio==6.11.0
+#11 10.33  + gradio-client==2.4.0
+#11 10.33  + groovy==0.1.2
+#11 10.33  + h11==0.16.0
+#11 10.33  + hf-gradio==0.3.0
+#11 10.33  + hf-xet==1.4.3
+#11 10.33  + httpcore==1.0.9
+#11 10.33  + httpx==0.28.1
+#11 10.33  + httpx-sse==0.4.3
+#11 10.33  + huggingface-hub==1.9.0
+#11 10.33  + idna==3.11
+#11 10.33  + importlib-metadata==8.7.1
+#11 10.33  + jaraco-classes==3.4.0
+#11 10.33  + jaraco-context==6.1.2
+#11 10.33  + jaraco-functools==4.4.0
+#11 10.33  + jeepney==0.9.0
+#11 10.33  + jinja2==3.1.6
+#11 10.33  + jiter==0.13.0
+#11 10.33  + jsonref==1.1.0
+#11 10.33  + jsonschema==4.26.0
+#11 10.33  + jsonschema-path==0.4.5
+#11 10.33  + jsonschema-specifications==2025.9.1
+#11 10.33  + keyring==25.7.0
+#11 10.33  + markdown-it-py==4.0.0
+#11 10.33  + markupsafe==3.0.3
+#11 10.33  + mcp==1.27.0
+#11 10.33  + mdurl==0.1.2
+#11 10.33  + more-itertools==11.0.1
+#11 10.33  + numpy==2.4.4
+#11 10.33  + openai==2.30.0
+#11 10.33  + openapi-pydantic==0.5.1
+#11 10.33  + openenv==0.1.13
+#11 10.33  + openenv-core==0.2.3
+#11 10.33  + openenv-github-learner-env==0.1.0 (from file:///app/env)
+#11 10.33  + opentelemetry-api==1.40.0
+#11 10.33  + orjson==3.11.8
+#11 10.33  + packaging==26.0
+#11 10.33  + pandas==3.0.2
+#11 10.33  + pathable==0.5.0
+#11 10.33  + pillow==12.2.0
+#11 10.33  + platformdirs==4.9.4
+#11 10.33  + py-key-value-aio==0.4.4
+#11 10.33  + pycparser==3.0
+#11 10.33  + pydantic==2.12.5
+#11 10.33  + pydantic-core==2.41.5
+#11 10.33  + pydantic-settings==2.13.1
+#11 10.33  + pydub==0.25.1
+#11 10.33  + pygments==2.20.0
+#11 10.33  + pyjwt==2.12.1
+#11 10.33  + pyperclip==1.11.0
+#11 10.33  + python-dateutil==2.9.0.post0
+#11 10.33  + python-dotenv==1.2.2
+#11 10.33  + python-multipart==0.0.22
+#11 10.33  + pytz==2026.1.post1
+#11 10.33  + pyyaml==6.0.3
+#11 10.33  + referencing==0.37.0
+#11 10.33  + requests==2.33.1
+#11 10.33  + rich==14.3.3
+#11 10.33  + rich-rst==1.3.2
+#11 10.33  + rpds-py==0.30.0
+#11 10.33  + safehttpx==0.1.7
+#11 10.33  + secretstorage==3.5.0
+#11 10.33  + semantic-version==2.10.0
+#11 10.33  + shellingham==1.5.4
+#11 10.33  + six==1.17.0
+#11 10.33  + sniffio==1.3.1
+#11 10.33  + sse-starlette==3.3.4
+#11 10.33  + starlette==1.0.0
+#11 10.33  + tomli==2.4.1
+#11 10.33  + tomli-w==1.2.0
+#11 10.33  + tomlkit==0.13.3
+#11 10.33  + tqdm==4.67.3
+#11 10.33  + typer==0.24.1
+#11 10.33  + typing-extensions==4.15.0
+#11 10.33  + typing-inspection==0.4.2
+#11 10.33  + uncalled-for==0.2.0
+#11 10.33  + unicorn==2.1.4
+#11 10.33  + urllib3==2.6.3
+#11 10.33  + uvicorn==0.43.0
+#11 10.33  + watchfiles==1.1.1
+#11 10.33  + websockets==16.0
+#11 10.33  + zipp==3.23.0
+#11 DONE 12.3s
+
+#6 [builder 2/7] WORKDIR /app
+#6 CACHED
+
+#12 [stage-1 3/4] COPY --from=builder /app/env/.venv /app/.venv
+#12 DONE 2.1s
+
+#13 [stage-1 4/4] COPY --from=builder /app/env /app/env
+#13 DONE 2.4s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 24.7s done
+#14 exporting manifest sha256:00eaadcc301cce41429a0589b7d6eec8d197ebfb084e799fed763e7664fdba19 0.0s done
+#14 exporting config sha256:b16005e507cc181f580a75183e7fbf17d6655f164c5381b291d8384bed601cdd 0.0s done
+#14 exporting attestation manifest sha256:4283388aeff004e37e962aa66d52ebb1f12944578f19607f2674979c80b1678c 0.1s done
+#14 exporting manifest list sha256:e631e27d3d8b8de3c2df950d1c1a569846c9605896c011da244c5bdc26ae7978
+#14 exporting manifest list sha256:e631e27d3d8b8de3c2df950d1c1a569846c9605896c011da244c5bdc26ae7978 0.0s done
+#14 naming to docker.io/library/test-env:latest done
+#14 unpacking to docker.io/library/test-env:latest
+#14 unpacking to docker.io/library/test-env:latest 22.4s done
+#14 DONE 47.3s

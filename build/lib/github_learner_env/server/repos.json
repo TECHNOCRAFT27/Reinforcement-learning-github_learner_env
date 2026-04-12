@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Meta OpenEnv Official",
+    "description": "Official framework for building agentic RL environments (exactly what you're using now)",
+    "difficulty": 1,
+    "prereqs": [],
+    "skill": "rl_basics"
+  },
+  {
+    "id": 2,
+    "title": "PyTorch TorchRL",
+    "description": "Official PyTorch library for reinforcement learning primitives and training",
+    "difficulty": 2,
+    "prereqs": ["pytorch_basics"],
+    "skill": "pytorch_rl"
+  },
+  {
+    "id": 3,
+    "title": "Hugging Face TRL",
+    "description": "Transformers Reinforcement Learning – GRPO, SFT, DPO for LLMs",
+    "difficulty": 2,
+    "prereqs": ["pytorch_basics", "transformers"],
+    "skill": "trl_basics"
+  },
+  {
+    "id": 4,
+    "title": "Gymnasium",
+    "description": "Standard RL environment API (successor to OpenAI Gym)",
+    "difficulty": 1,
+    "prereqs": [],
+    "skill": "gym_api"
+  },
+  {
+    "id": 5,
+    "title": "CleanRL",
+    "description": "Single-file clean implementations of PPO, DQN, SAC in PyTorch",
+    "difficulty": 2,
+    "prereqs": ["pytorch_basics"],
+    "skill": "clean_rl"
+  },
+  {
+    "id": 6,
+    "title": "PyTorch Deep Learning Course",
+    "description": "Zero to Mastery PyTorch course materials by MrDBourke",
+    "difficulty": 1,
+    "prereqs": [],
+    "skill": "pytorch_course"
+  },
+  {
+    "id": 7,
+    "title": "OpenEnv Coding Environment",
+    "description": "Example coding/REPL environment from Meta PyTorch",
+    "difficulty": 3,
+    "prereqs": ["openenv_setup"],
+    "skill": "openenv_env"
+  },
+  {
+    "id": 8,
+    "title": "Stable Baselines3",
+    "description": "Reliable RL algorithms (PPO, A2C, DQN) built on PyTorch",
+    "difficulty": 2,
+    "prereqs": ["pytorch_basics", "gymnasium"],
+    "skill": "stable_baselines"
+  },
+  {
+    "id": 9,
+    "title": "LLMs from Scratch",
+    "description": "Build GPT-style models with PyTorch from scratch",
+    "difficulty": 3,
+    "prereqs": ["pytorch_basics", "transformers"],
+    "skill": "llm_scratch"
+  },
+  {
+    "id": 10,
+    "title": "OpenEnv GRPO Blackjack Example",
+    "description": "Meta's official example training LLMs with GRPO on OpenEnv",
+    "difficulty": 3,
+    "prereqs": ["openenv_setup", "trl"],
+    "skill": "grpo_blackjack"
+  },
+  {
+    "id": 11,
+    "title": "PyTorch RL Tutorial Series",
+    "description": "Practical policy gradient and actor-critic implementations",
+    "difficulty": 2,
+    "prereqs": ["pytorch_basics"],
+    "skill": "rl_tutorials"
+  },
+  {
+    "id": 12,
+    "title": "Farama Foundation Examples",
+    "description": "Advanced Gymnasium-based RL environments and tutorials",
+    "difficulty": 2,
+    "prereqs": ["gymnasium"],
+    "skill": "farama_examples"
+  },
+  {
+    "id": 13,
+    "title": "OpenEnv Echo Environment",
+    "description": "Simple echo/word game environment example from Meta",
+    "difficulty": 1,
+    "prereqs": [],
+    "skill": "echo_env"
+  },
+  {
+    "id": 14,
+    "title": "Unsloth + OpenEnv 2048",
+    "description": "Fast LLM fine-tuning with OpenEnv game example",
+    "difficulty": 3,
+    "prereqs": ["openenv_setup"],
+    "skill": "unsloth_2048"
+  },
+  {
+    "id": 15,
+    "title": "Hackathon Skill Pathfinder",
+    "description": "Your own future contribution – meta learning path for this hackathon",
+    "difficulty": 1,
+    "prereqs": [],
+    "skill": "skill_pathfinder"
+  }
+]

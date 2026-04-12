@@ -1,12 +1,15 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import List, Optional
 
 
 class State(BaseModel):
     episode_id: Optional[str] = None
     step_count: int = 0
+    curriculum_level: int = 1
 
-    mastered_skills: set[str] = set()
+    # 🔥 IMPORTANT FIX: NO SET (Gradio hates it)
+    mastered_skills: List[str] = Field(default_factory=list)
+
     steps_taken: int = 0
     progress_score: float = 0.0
 
@@ -24,8 +27,6 @@ class Observation(BaseModel):
     available_repos: List[RepoInfo]
     current_state: State
     message: Optional[str] = None
-
-    # 👇 REQUIRED FOR OPENENV
     reward: float
     done: bool
 
