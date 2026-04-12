@@ -5,11 +5,7 @@ from typing import List, Optional
 class State(BaseModel):
     episode_id: Optional[str] = None
     step_count: int = 0
-    curriculum_level: int = 1
-
-    # 🔥 IMPORTANT FIX: NO SET (Gradio hates it)
-    mastered_skills: List[str] = Field(default_factory=list)
-
+    mastered_skills: List[str] = []
     steps_taken: int = 0
     progress_score: float = 0.0
 
