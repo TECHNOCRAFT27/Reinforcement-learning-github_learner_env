@@ -37,39 +37,50 @@ async def redirect_web():
 
 @app.post("/reset")
 async def reset_env():
-    obs = env.reset()
-    reward_history.clear()
-    skill_history.clear()
+    try:
+        obs = env.reset()
+        reward_history.clear()
+        skill_history.clear()
 
-    return {
-        "observation": {
-        "available_repos": [r.model_dump() for r in obs.available_repos],
-        "current_state": obs.current_state.model_dump(),
-        "message": obs.message
-    },
-    "reward": obs.reward,
-    "done": obs.done
-}
+        return {
+            "observation": {
+                "available_repos": [r.model_dump() for r in obs.available_repos],
+                "current_state": obs.current_state.model_dump(),
+                "message": obs.message
+            },
+            "reward": float(obs.reward),
+            "done": bool(obs.done)
+        }
+
+    except Exception as e:
+        return {
+            "error": str(e)
+        }
 
 
 @app.post("/step")
 async def step_env(request: StepRequest):
-    action = Action(repo_id=request.repo_id)
-    obs = env.step(action)
+    try:
+        action = Action(repo_id=request.repo_id)
+        obs = env.step(action)
 
-    # 🔥 tracking
-    reward_history.append(obs.reward)
-    skill_history.append(len(env.state.mastered_skills))
+        reward_history.append(obs.reward)
+        skill_history.append(len(env.state.mastered_skills))
 
-    return {
-        "observation": {
-        "available_repos": [r.model_dump() for r in obs.available_repos],
-        "current_state": obs.current_state.model_dump(),
-        "message": obs.message
-    },
-    "reward": obs.reward,
-    "done": obs.done
-}
+        return {
+            "observation": {
+                "available_repos": [r.model_dump() for r in obs.available_repos],
+                "current_state": obs.current_state.model_dump(),
+                "message": obs.message
+            },
+            "reward": float(obs.reward),
+            "done": bool(obs.done)
+        }
+
+    except Exception as e:
+        return {
+            "error": str(e)
+        }
 
 
 @app.get("/evaluate")
