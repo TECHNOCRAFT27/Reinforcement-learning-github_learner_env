@@ -1688,6 +1688,18 @@ wheels = [
 ]
 
 [[package]]
+name = "matlib"
+version = "0.1.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f4/7b/56ee37cfddc71898610e485ce8a5154e9ff119a3742b014ffbde3c1cf623/matlib-0.1.2.tar.gz", hash = "sha256:c7c44e49d22ed3d5b3563c99863d8437961820a3173abc6e15b48d53c3d3370f", size = 6947, upload-time = "2023-09-14T13:49:06.503Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b5/c1/5141b518a12f366917fdae938f7265104102ce70e2c425277c2383f36b4c/matlib-0.1.2-py3-none-any.whl", hash = "sha256:49cfbdb941870653016eef7f3df15b5f3dcc2880affad716959c9c3ad8a0bc71", size = 7237, upload-time = "2023-09-14T13:49:05.097Z" },
+]
+
+[[package]]
 name = "matplotlib"
 version = "3.10.8"
 source = { registry = "https://pypi.org/simple" }
@@ -2045,6 +2057,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
+    { name = "matlib" },
     { name = "matplotlib" },
     { name = "openai" },
     { name = "openenv" },
@@ -2062,6 +2075,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.135.3" },
+    { name = "matlib", specifier = ">=0.1.2" },
     { name = "matplotlib", specifier = ">=3.10.8" },
     { name = "openai", specifier = ">=2.30.0" },
     { name = "openenv", specifier = ">=0.1.13" },

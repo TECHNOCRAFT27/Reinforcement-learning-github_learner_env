@@ -5,6 +5,7 @@ github_learner_env_environment.py
 inference.py
 models.py
 pyproject.toml
+test.py
 ./__init__.py
 ./client.py
 ./github_learner_env_environment.py

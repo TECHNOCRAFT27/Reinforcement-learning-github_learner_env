@@ -17,3 +17,16 @@ models:
 
 inference:
   file: inference.py
+
+tasks:
+  - id: exploration
+    description: Measures how many unique skills are explored
+    grader: server.github_learner_env_environment:GitHubLearnerEnv.grade_exploration
+
+  - id: dependencies
+    description: Checks if prerequisite dependencies are satisfied
+    grader: server.github_learner_env_environment:GitHubLearnerEnv.grade_dependencies
+
+  - id: efficiency
+    description: Evaluates reward efficiency over steps
+    grader: server.github_learner_env_environment:GitHubLearnerEnv.grade_efficiency

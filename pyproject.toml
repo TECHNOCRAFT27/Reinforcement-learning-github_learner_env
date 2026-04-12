@@ -18,6 +18,7 @@ dependencies = [
     # Core OpenEnv runtime (provides FastAPI server + HTTP client types)
     # install from github
     # "openenv-core[core] @ git+https://github.com/meta-pytorch/OpenEnv.git",
+    "matlib>=0.1.2",
     "matplotlib>=3.10.8",
     "openai>=2.30.0",
     "openenv>=0.1.13",
